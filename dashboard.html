@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SkillSwap Dashboard | Exchange Skills</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      padding: 20px 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+      background: rgba(255, 255, 255, 0.2);
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .user-card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 12px 20px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .credits-badge {
+      background: #ffd166;
+      color: #333;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(255, 209, 102, 0.3);
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+
+    .btn-logout:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: white;
+      padding: 0 40px;
+      border-bottom: 2px solid #eef2f7;
+    }
+
+    .nav-tab {
+      padding: 15px 25px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      font-weight: 600;
+      color: #666;
+      transition: all 0.3s;
+    }
+
+    .nav-tab:hover {
+      color: #6a11cb;
+    }
+
+    .nav-tab.active {
+      color: #6a11cb;
+      border-bottom: 3px solid #6a11cb;
+      background: #f8f6ff;
+    }
+
+    .main-container {
+      display: flex;
+      gap: 30px;
+      padding: 30px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .left-panel {
+      flex: 2;
+    }
+
+    .right-panel {
+      flex: 1;
+      min-width: 350px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eef2f7;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      color: #2d3436;
+      margin-bottom: 20px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h2 i {
+      color: #6a11cb;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #eef2f7;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s;
+      background: #fafbfc;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #6a11cb;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(to right, #5a0db5, #1c67e8);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 20px rgba(106, 17, 203, 0.3);
+    }
+
+    .btn-small {
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 8px;
+      margin: 5px;
+      display: inline-flex;
+      width: auto;
+    }
+
+    .btn-accept {
+      background: linear-gradient(to right, #00b09b, #96c93d);
+    }
+
+    .btn-offer {
+      background: linear-gradient(to right, #ff7e5f, #feb47b);
+    }
+
+    .requests-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .request-item {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      border-left: 5px solid #6a11cb;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+    }
+
+    .request-item:hover {
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .request-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+
+    .request-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d3436;
+    }
+
+    .status-badge {
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-open { background: #e8f5e9; color: #2e7d32; }
+    .status-offer { background: #fff3e0; color: #ef6c00; }
+    .status-completed { background: #e3f2fd; color: #1565c0; }
+
+    .request-meta {
+      display: flex;
+      gap: 20px;
+      margin: 15px 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-item i {
+      color: #6a11cb;
+    }
+
+    .request-description {
+      color: #555;
+      line-height: 1.6;
+      margin: 15px 0;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .offers-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px dashed #eef2f7;
+    }
+
+    .offers-title {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .offer-item {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-left: 3px solid #2575fc;
+    }
+
+    .offer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .offer-user {
+      font-weight: 600;
+      color: #2d3436;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .offer-message {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 10px 0;
+    }
+
+    .offer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .notification-item {
+      background: #e3f2fd;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-left: 4px solid #2196f3;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .notification-icon {
+      background: #2196f3;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notification-content {
+      flex: 1;
+    }
+
+    .steps-list {
+      list-style: none;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .step-number {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .message {
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .message-error {
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #c62828;
+    }
+
+    .message-success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #2e7d32;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+    }
+
+    .empty-state i {
+      font-size: 50px;
+      margin-bottom: 20px;
+      color: #ddd;
+    }
+
+    /* Connection Error Banner */
+    .connection-error {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #ff6b6b;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      max-width: 400px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      display: none;
+    }
+
+    .loading-spinner {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    /* Category Tabs */
+    .category-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eef2f7;
+      overflow-x: auto;
+    }
+
+    .category-tab {
+      padding: 8px 16px;
+      background: #f5f7fa;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: #666;
+      white-space: nowrap;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .category-tab:hover {
+      background: #eef2f7;
+    }
+
+    .category-tab.active {
+      background: #6a11cb;
+      color: white;
+      border-color: #6a11cb;
+    }
+
+    @media (max-width: 1100px) {
+      .main-container {
+        flex-direction: column;
+      }
+      
+      .right-panel {
+        min-width: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 20px;
+      }
+      
+      .nav-tabs {
+        padding: 0 20px;
+        overflow-x: auto;
+      }
+      
+      .user-info {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .main-container {
+        padding: 20px;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+      
+      .category-tabs {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner">
+      <i class="fas fa-spinner fa-spin fa-3x" style="color: #6a11cb; margin-bottom: 20px;"></i>
+      <h3>Reconnecting...</h3>
+      <p>Please wait while we restore connection</p>
+    </div>
+  </div>
+
+  <!-- Connection Error Banner (hidden by default) -->
+  <div id="connectionError" class="connection-error" style="display: none;">
+    <strong>⚠️ Connection Issue Detected</strong>
+    <p style="margin: 10px 0; font-size: 14px;">Please refresh the page or check your internet connection.</p>
+    <div style="display: flex; gap: 10px; margin-top: 10px;">
+      <button onclick="location.reload()" style="flex: 1; background: white; color: #ff6b6b; border: none; padding: 8px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+        🔄 Refresh Now
+      </button>
+      <button onclick="hideConnectionError()" style="background: transparent; color: white; border: 1px solid white; padding: 8px; border-radius: 5px; cursor: pointer;">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <i class="fas fa-exchange-alt"></i>
+      </div>
+      <h1>SkillSwap Dashboard</h1>
+    </div>
+    
+    <div class="user-info">
+      <div class="user-card">
+        <i class="fas fa-user"></i>
+        <span id="username">Loading...</span>
+      </div>
+      
+      <div class="credits-badge">
+        <i class="fas fa-coins"></i>
+        <span id="credits">0 Credits</span>
+      </div>
+      
+      <button class="btn-logout" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="switchTab('requests')">
+      <i class="fas fa-hands-helping"></i> Requests
+    </div>
+    <div class="nav-tab" onclick="switchTab('users')">
+      <i class="fas fa-users"></i> All Members (<span id="onlineCount">0</span> online)
+    </div>
+    <div class="nav-tab" onclick="switchTab('myprofile')">
+      <i class="fas fa-user-circle"></i> My Profile
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div id="requestsTab" class="main-container">
+    <div class="left-panel">
+      <div class="card">
+        <h2><i class="fas fa-plus-circle"></i> Create New Request</h2>
+        
+        <div id="createError" class="message message-error" style="display: none;"></div>
+        <div id="createSuccess" class="message message-success" style="display: none;"></div>
+        
+        <div class="form-group">
+          <label for="title"><i class="fas fa-heading"></i> What do you need help with?</label>
+          <input type="text" id="title" class="form-control" placeholder="e.g., Need help fixing my bicycle">
+        </div>
+        
+        <div class="form-group">
+          <label for="desc"><i class="fas fa-align-left"></i> Describe what you need</label>
+          <textarea id="desc" class="form-control" placeholder="Please provide details..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="cat"><i class="fas fa-tag"></i> Category (Select one of your skills)</label>
+          <select id="cat" class="form-control">
+            <option value="">Select a category</option>
+          </select>
+        </div>
+        
+        <button class="btn-primary" onclick="createRequest()">
+          <i class="fas fa-paper-plane"></i> Create Request (Costs 1 Credit)
+        </button>
+        
+        <p style="text-align: center; margin-top: 15px; color: #888; font-size: 14px;">
+          <i class="fas fa-info-circle"></i> New users get 3 free credits! Create 3 requests to start.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2><i class="fas fa-hands-helping"></i> Community Requests</h2>
+        <div class="category-tabs" id="categoryTabs">
+          <!-- Category tabs will be loaded here -->
+        </div>
+        <div id="requestsList" class="requests-container">
+          <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h3>No requests yet</h3>
+            <p>Be the first to create a request!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="right-panel">
+      <div class="card">
+        <h2><i class="fas fa-bell"></i> Notifications</h2>
+        <div id="notifications">
+          <div class="empty-state">
+            <i class="far fa-bell"></i>
+            <h3>No notifications</h3>
+            <p>You'll see updates here</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><i class="fas fa-question-circle"></i> How It Works</h2>
+        <ul class="steps-list">
+          <li class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Get 3 Free Credits</h4>
+              <p>New users get 3 credits to start the system</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Create Request</h4>
+              <p>Use 1 credit to request help in your skill area</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Skill Matching</h4>
+              <p>Requests are shown to users with matching skills</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Earn Credits</h4>
+              <p>Help others to earn 1 credit per help</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><i class="fas fa-chart-line"></i> Quick Stats</h2>
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Your Credits:</span>
+            <strong id="statCredits">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Helps Given:</span>
+            <strong id="statHelpsGiven">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Helps Received:</span>
+            <strong id="statHelpsReceived">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Total Exchanges:</span>
+            <strong id="statExchanges">0</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Users Tab Content -->
+  <div id="usersTab" class="main-container" style="display: none;">
+    <div class="card" style="flex: 1;">
+      <h2><i class="fas fa-users"></i> All Members</h2>
+      <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+        <div style="background: #e8f5e9; padding: 8px 16px; border-radius: 20px;">
+          <i class="fas fa-wifi"></i> <span id="totalOnline">0</span> online
+        </div>
+        <div style="background: #e3f2fd; padding: 8px 16px; border-radius: 20px;">
+          <i class="fas fa-user-friends"></i> <span id="totalMembers">0</span> total
+        </div>
+      </div>
+      <div id="usersList" class="users-container">
+        <div class="empty-state">
+          <i class="fas fa-users"></i>
+          <h3>Loading users...</h3>
+          <p>Please wait</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Profile Tab Content -->
+  <div id="myprofileTab" class="main-container" style="display: none;">
+    <div class="card" style="flex: 1;">
+      <h2><i class="fas fa-user-circle"></i> My Profile</h2>
+      <div id="myProfileContent">
+        <div class="empty-state">
+          <i class="fas fa-spinner fa-spin"></i>
+          <h3>Loading profile...</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = null;
+    let allRequests = [];
+    let currentCategory = 'all';
+    let allUsers = [];
+    let mySkills = [];
+    let connectionErrors = 0;
+    let isCheckingConnection = false;
+
+    // ---------- CONNECTION RECOVERY SYSTEM ----------
+    function showConnectionError() {
+      document.getElementById('connectionError').style.display = 'block';
+    }
+
+    function hideConnectionError() {
+      document.getElementById('connectionError').style.display = 'none';
+    }
+
+    function showLoading(show) {
+      document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none';
+    }
+
+    async function checkConnection() {
+      if (isCheckingConnection) return;
+      
+      isCheckingConnection = true;
+      try {
+        const response = await fetch('/api/health', {
+          credentials: 'include',
+          headers: {
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache'
+          }
+        });
+        
+        if (!response.ok) {
+          connectionErrors++;
+          if (connectionErrors >= 2) {
+            showConnectionError();
+          }
+        } else {
+          connectionErrors = 0;
+          hideConnectionError();
+        }
+      } catch (error) {
+        connectionErrors++;
+        if (connectionErrors >= 2) {
+          showConnectionError();
+        }
+      } finally {
+        isCheckingConnection = false;
+      }
+    }
+
+    async function retryRequest(operation, maxRetries = 3) {
+      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+        try {
+          return await operation();
+        } catch (error) {
+          if (attempt === maxRetries) throw error;
+          
+          // Wait before retry (exponential backoff)
+          await new Promise(resolve => setTimeout(resolve, attempt * 1000));
+          
+          // Check connection before retrying
+          await checkConnection();
+        }
+      }
+    }
+
+    // Check connection every 30 seconds
+    setInterval(checkConnection, 30000);
+
+    // Check connection on page load
+    window.addEventListener('load', () => {
+      setTimeout(checkConnection, 5000);
+    });
+
+    // ---------- MAIN FUNCTIONS ----------
+    function showMessage(elementId, message, type) {
+      const element = document.getElementById(elementId);
+      element.textContent = message;
+      element.className = `message message-${type}`;
+      element.style.display = 'flex';
+      
+      if (type === 'success') {
+        setTimeout(() => {
+          element.style.display = 'none';
+        }, 5000);
+      }
+    }
+    
+    function hideMessage(elementId) {
+      document.getElementById(elementId).style.display = 'none';
+    }
+
+    function switchTab(tabName) {
+      document.getElementById('requestsTab').style.display = 'none';
+      document.getElementById('usersTab').style.display = 'none';
+      document.getElementById('myprofileTab').style.display = 'none';
+      
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      document.getElementById(`${tabName}Tab`).style.display = 'flex';
+      document.querySelector(`.nav-tab[onclick="switchTab('${tabName}')"]`).classList.add('active');
+      
+      if (tabName === 'users') {
+        loadUsers();
+      } else if (tabName === 'myprofile') {
+        loadMyProfile();
+      }
+    }
+
+    async function loadDashboard() {
+      try {
+        const userRes = await retryRequest(async () => {
+          return await fetch("/api/current_user", {
+            credentials: "include",
+            headers: {
+              'Cache-Control': 'no-cache',
+              'Pragma': 'no-cache'
+            }
+          });
+        });
+        
+        if (userRes.status === 401) {
+          window.location.href = "/";
+          return;
+        }
+        
+        const userData = await userRes.json();
+        currentUser = userData.user;
+        
+        if (!currentUser) {
+          window.location.href = "/";
+          return;
+        }
+        
+        document.getElementById('username').textContent = currentUser.username;
+        document.getElementById('credits').textContent = `${currentUser.credits} Credits`;
+        document.getElementById('statCredits').textContent = currentUser.credits;
+        document.getElementById('statHelpsGiven').textContent = currentUser.helps_given || 0;
+        document.getElementById('statHelpsReceived').textContent = currentUser.helps_received || 0;
+        document.getElementById('statExchanges').textContent = currentUser.total_transactions || 0;
+        
+        mySkills = currentUser.skills || [];
+        
+        const catSelect = document.getElementById('cat');
+        catSelect.innerHTML = '<option value="">Select a category</option>';
+        mySkills.forEach(skill => {
+          const option = document.createElement('option');
+          option.value = skill;
+          option.textContent = skill;
+          catSelect.appendChild(option);
+        });
+        
+        await loadRequests();
+        await loadNotifications();
+        await updateOnlineCount();
+        
+      } catch (error) {
+        console.error("Error loading dashboard:", error);
+        showConnectionError();
+      }
+    }
+
+    async function loadRequests() {
+      try {
+        const res = await retryRequest(async () => {
+          return await fetch("/api/requests", {
+            credentials: "include",
+            headers: {
+              'Cache-Control': 'no-cache',
+              'Pragma': 'no-cache'
+            }
+          });
+        });
+        
+        const data = await res.json();
+        allRequests = data.all_requests;
+        
+        updateCategoryTabs(data.categorized_requests);
+        
+        let filteredRequests = [];
+        if (currentCategory === 'all') {
+          filteredRequests = allRequests;
+        } else if (currentCategory === 'matching') {
+          filteredRequests = allRequests.filter(req => 
+            mySkills.includes(req.category) && req.status === 'open'
+          );
+        } else {
+          filteredRequests = data.categorized_requests[currentCategory] || [];
+        }
+        
+        let html = '';
+        
+        if (filteredRequests.length === 0) {
+          html = `
+            <div class="empty-state">
+              <i class="fas fa-inbox"></i>
+              <h3>No requests found</h3>
+              <p>${currentCategory === 'matching' ? 'No requests match your skills' : 'Be the first to create a request!'}</p>
+            </div>
+          `;
+        } else {
+          filteredRequests.forEach(req => {
+            let statusClass = 'status-open';
+            let statusText = 'Open';
+            if (req.status === 'offer_received') {
+              statusClass = 'status-offer';
+              statusText = 'Offer Received';
+            } else if (req.status === 'completed') {
+              statusClass = 'status-completed';
+              statusText = 'Completed';
+            }
+            
+            const isMySkill = mySkills.includes(req.category);
+            const skillMatchBadge = isMySkill && req.status === 'open' ? 
+              '<span style="background: #4CAF50; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px; margin-left: 10px;">Matches Your Skill</span>' : '';
+            
+            html += `
+              <div class="request-item">
+                <div class="request-header">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="request-title">${req.title}</div>
+                    ${skillMatchBadge}
+                  </div>
+                  <div class="status-badge ${statusClass}">${statusText}</div>
+                </div>
+                
+                <div class="request-meta">
+                  <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>${req.created_by}</span>
+                  </div>
+                  <div class="meta-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>${req.address}</span>
+                  </div>
+                  <div class="meta-item">
+                    <i class="fas fa-tag"></i>
+                    <span style="font-weight: 600; color: #6a11cb;">${req.category}</span>
+                  </div>
+                </div>
+                
+                <div class="request-description">
+                  ${req.description}
+                </div>
+                
+                ${req.offers.length > 0 ? `
+                  <div class="offers-section">
+                    <div class="offers-title">
+                      <i class="fas fa-handshake"></i>
+                      <span>Offers (${req.offers.length})</span>
+                    </div>
+                    
+                    ${req.offers.map(offer => `
+                      <div class="offer-item">
+                        <div class="offer-header">
+                          <div class="offer-user">
+                            <i class="fas fa-user-circle"></i>
+                            ${offer.username} (${offer.address})
+                          </div>
+                          <span style="font-size: 12px; color: #888;">
+                            ${new Date(offer.created_at).toLocaleDateString()}
+                          </span>
+                        </div>
+                        
+                        <div class="offer-message">
+                          ${offer.message}
+                        </div>
+                        
+                        <div class="offer-meta">
+                          <span style="color: ${offer.status === 'accepted' ? 'green' : offer.status === 'rejected' ? 'red' : 'orange'}; font-weight: bold;">
+                            ${offer.status}
+                          </span>
+                          
+                          ${currentUser && req.created_by_id === currentUser.id && req.status !== 'completed' ? `
+                            <button class="btn-primary btn-small btn-accept" onclick="acceptOffer('${req.id}', '${offer.id}')">
+                              <i class="fas fa-check"></i> Accept Offer
+                            </button>
+                          ` : ''}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+                
+                ${currentUser && req.created_by_id !== currentUser.id && req.status === 'open' ? `
+                  ${isMySkill ? `
+                    <button class="btn-primary btn-small btn-offer" onclick="offerHelp('${req.id}')">
+                      <i class="fas fa-handshake"></i> Offer Help (Matches Your Skill)
+                    </button>
+                  ` : `
+                    <button class="btn-primary btn-small" style="background: #666;" onclick="alert('This request is for ${req.category}. You need to have this skill listed to offer help.')">
+                      <i class="fas fa-lock"></i> Requires ${req.category} Skill
+                    </button>
+                  `}
+                ` : ''}
+                
+                ${currentUser && req.created_by_id === currentUser.id && req.status === 'open' && req.offers.length === 0 ? `
+                  <div style="text-align: center; padding: 15px; background: #f9f9f9; border-radius: 8px; color: #666;">
+                    <i class="fas fa-clock"></i> Waiting for offers from users with ${req.category} skill...
+                  </div>
+                ` : ''}
+                
+                ${req.status === 'completed' ? `
+                  <div style="margin-top: 15px; padding: 15px; background: #e8f5e9; border-radius: 8px; color: #2e7d32;">
+                    <i class="fas fa-check-circle"></i> ${req.completion_message}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          });
+        }
+        
+        document.getElementById('requestsList').innerHTML = html;
+        
+      } catch (error) {
+        console.error("Error loading requests:", error);
+        showConnectionError();
+      }
+    }
+
+    function updateCategoryTabs(categorizedRequests) {
+      const categories = Object.keys(categorizedRequests);
+      const container = document.getElementById('categoryTabs');
+      
+      let html = `
+        <div class="category-tab ${currentCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">
+          All Requests (${allRequests.length})
+        </div>
+        <div class="category-tab ${currentCategory === 'matching' ? 'active' : ''}" onclick="setCategory('matching')">
+          <i class="fas fa-star"></i> Match My Skills
+        </div>
+      `;
+      
+      categories.forEach(category => {
+        const count = categorizedRequests[category].length;
+        html += `
+          <div class="category-tab ${currentCategory === category ? 'active' : ''}" onclick="setCategory('${category}')">
+            ${category} (${count})
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html;
+    }
+
+    function setCategory(category) {
+      currentCategory = category;
+      loadRequests();
+    }
+
+    async function createRequest() {
+      const title = document.getElementById('title').value;
+      const desc = document.getElementById('desc').value;
+      const cat = document.getElementById('cat').value;
+      
+      hideMessage('createError');
+      hideMessage('createSuccess');
+      
+      if (!title || !desc) {
+        showMessage('createError', 'Please enter title and description', 'error');
+        return;
+      }
+      
+      if (!cat) {
+        showMessage('createError', 'Please select a category from your skills', 'error');
+        return;
+      }
+      
+      if (!currentUser) {
+        showMessage('createError', 'Please login first', 'error');
+        return;
+      }
+      
+      if (currentUser.credits < 1) {
+        showMessage('createError', 'Not enough credits! Help someone first to earn credits.', 'error');
+        return;
+      }
+      
+      showLoading(true);
+      
+      try {
+        const res = await retryRequest(async () => {
+          return await fetch("/api/requests", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            credentials: "include",
+            body: JSON.stringify({
+              title: title,
+              description: desc,
+              category: cat
+            })
+          });
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+          showMessage('createSuccess', `Request created! You have ${data.credits_left} credits left.`, 'success');
+          
+          document.getElementById('title').value = '';
+          document.getElementById('desc').value = '';
+          document.getElementById('cat').value = '';
+          
+          loadDashboard();
+          
+        } else {
+          showMessage('createError', data.error || 'Failed to create request', 'error');
+        }
+      } catch (error) {
+        showMessage('createError', 'Network error. Please check your connection and try again.', 'error');
+      } finally {
+        showLoading(false);
+      }
+    }
+    
+    async function offerHelp(requestId) {
+      if (!confirm('Are you sure you want to offer help for this request?')) {
+        return;
+      }
+      
+      showLoading(true);
+      
+      try {
+        const res = await retryRequest(async () => {
+          return await fetch(`/api/requests/${requestId}/offer`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            credentials: "include",
+            body: JSON.stringify({
+              message: "I can help with this! Please contact me to arrange details."
+            })
+          });
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+          alert('✅ Offer sent successfully! You will earn 1 credit if accepted.');
+          loadDashboard();
+        } else {
+          alert(`❌ ${data.error || 'Failed to send offer'}`);
+        }
+      } catch (error) {
+        alert('⚠️ Network error. Please check your connection and try again.');
+      } finally {
+        showLoading(false);
+      }
+    }
+    
+    async function acceptOffer(requestId, offerId) {
+      if (!confirm('Are you sure you want to accept this offer? The helper will earn 1 credit.')) {
+        return;
+      }
+      
+      showLoading(true);
+      
+      try {
+        const res = await retryRequest(async () => {
+          return await fetch(`/api/requests/${requestId}/accept/${offerId}`, {
+            method: "POST",
+            credentials: "include"
+          });
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+          alert('✅ Offer accepted! The helper has earned 1 credit.');
+          loadDashboard();
+        } else {
+          alert(`❌ ${data.error || 'Failed to accept offer'}`);
+        }
+      } catch (error) {
+        alert('⚠️ Network error. Please check your connection and try again.');
+      } finally {
+        showLoading(false);
+      }
+    }
+    
+    async function loadNotifications() {
+      try {
+        const res = await retryRequest(async () => {
+          return await fetch("/api/notifications", {
+            credentials: "include"
+          });
+        });
+        
+        const data = await res.json();
+        
+        let html = '';
+        
+        if (data.notifications.length === 0) {
+          html = `
+            <div class="empty-state">
+              <i class="far fa-bell"></i>
+              <h3>No notifications</h3>
+              <p>You'll see updates here</p>
+            </div>
+          `;
+        } else {
+          data.notifications.forEach(note => {
+            html += `
+              <div class="notification-item">
+                <div class="notification-icon">
+                  <i class="fas fa-bell"></i>
+                </div>
+                <div class="notification-content">
+                  <p>${note}</p>
+                </div>
+              </div>
+            `;
+          });
+        }
+        
+        document.getElementById('notifications').innerHTML = html;
+      } catch (error) {
+        console.error("Error loading notifications:", error);
+      }
+    }
+
+    async function loadUsers() {
+      try {
+        const res = await retryRequest(async () => {
+          return await fetch("/api/users", {
+            credentials: "include"
+          });
+        });
+        
+        const data = await res.json();
+        allUsers = data.users;
+        
+        const onlineRes = await retryRequest(async () => {
+          return await fetch("/api/online_users", {
+            credentials: "include"
+          });
+        });
+        
+        const onlineData = await onlineRes.json();
+        
+        document.getElementById('totalOnline').textContent = onlineData.online_count;
+        document.getElementById('totalMembers').textContent = allUsers.length + 1;
+        document.getElementById('onlineCount').textContent = onlineData.online_count;
+        
+        let html = '';
+        
+        if (allUsers.length === 0) {
+          html = `
+            <div class="empty-state">
+              <i class="fas fa-users"></i>
+              <h3>No other users yet</h3>
+              <p>Be the first active member!</p>
+            </div>
+          `;
+        } else {
+          allUsers.forEach(user => {
+            html += `
+              <div style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 15px; border: 1px solid #eef2f7;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <div style="font-weight: 700; font-size: 18px; color: #2d3436;">
+                    <span style="display: inline-block; width: 10px; height: 10px; background: ${user.is_online ? '#4CAF50' : '#ccc'}; border-radius: 50%; margin-right: 8px;"></span>
+                    ${user.username}
+                  </div>
+                  <div style="font-size: 14px; color: #666;">
+                    <i class="fas fa-star" style="color: #ffd166;"></i> ${user.rating.toFixed(1)}
+                  </div>
+                </div>
+                
+                <div style="color: #666; font-size: 14px; margin-bottom: 10px;">
+                  <i class="fas fa-map-marker-alt"></i> ${user.address}
+                </div>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0;">
+                  ${user.skills.slice(0, 3).map(skill => `
+                    <div style="background: #e3f2fd; color: #1565c0; padding: 4px 10px; border-radius: 12px; font-size: 12px;">
+                      ${skill}
+                    </div>
+                  `).join('')}
+                  ${user.skills.length > 3 ? `<div style="background: #e3f2fd; color: #1565c0; padding: 4px 10px; border-radius: 12px; font-size: 12px;">+${user.skills.length - 3} more</div>` : ''}
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 12px; color: #666;">
+                  <div><i class="fas fa-handshake"></i> ${user.helps_given} given</div>
+                  <div><i class="fas fa-question-circle"></i> ${user.helps_received} received</div>
+                  <div><i class="fas fa-exchange-alt"></i> ${user.total_transactions} total</div>
+                </div>
+              </div>
+            `;
+          });
+        }
+        
+        document.getElementById('usersList').innerHTML = html;
+      } catch (error) {
+        console.error("Error loading users:", error);
+      }
+    }
+
+    async function loadMyProfile() {
+      if (!currentUser) return;
+      
+      const content = document.getElementById('myProfileContent');
+      content.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 25px;">
+          <div style="text-align: center;">
+            <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #6a11cb, #2575fc); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: white; font-size: 40px;">
+              <i class="fas fa-user"></i>
+            </div>
+            <h2 style="color: #2d3436; margin-bottom: 5px;">${currentUser.username}</h2>
+            <div style="color: #666; margin-bottom: 15px;">${currentUser.email}</div>
+            <div style="display: flex; justify-content: center; gap: 15px;">
+              <div style="background: #e8f5e9; padding: 8px 16px; border-radius: 20px;">
+                <i class="fas fa-coins"></i> ${currentUser.credits} Credits
+              </div>
+              <div style="background: #e3f2fd; padding: 8px 16px; border-radius: 20px;">
+                <i class="fas fa-star"></i> ${currentUser.rating} Rating
+              </div>
+            </div>
+          </div>
+          
+          <div style="background: #f8f9fa; padding: 25px; border-radius: 12px;">
+            <h3 style="color: #2d3436; margin-bottom: 15px; font-size: 18px;"><i class="fas fa-chart-bar"></i> Your Statistics</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+              <div style="text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #6a11cb;">${currentUser.helps_given || 0}</div>
+                <div style="color: #666; font-size: 14px;">Helps Given</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #4CAF50;">${currentUser.helps_received || 0}</div>
+                <div style="color: #666; font-size: 14px;">Helps Received</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #ff9800;">${currentUser.total_transactions || 0}</div>
+                <div style="color: #666; font-size: 14px;">Total Exchanges</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #2196f3;">${currentUser.credits || 0}</div>
+                <div style="color: #666; font-size: 14px;">Available Credits</div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h3 style="color: #2d3436; margin-bottom: 15px; font-size: 18px;"><i class="fas fa-tools"></i> Your Skills</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              ${currentUser.skills.map(skill => `
+                <div style="background: linear-gradient(135deg, #6a11cb, #2575fc); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: 600;">
+                  ${skill}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div>
+            <h3 style="color: #2d3436; margin-bottom: 15px; font-size: 18px;"><i class="fas fa-info-circle"></i> Account Info</h3>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <div><strong>Address:</strong></div>
+                <div>${currentUser.address}</div>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <div><strong>Member Since:</strong></div>
+                <div>${new Date().toLocaleDateString()}</div>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <div><strong>Status:</strong></div>
+                <div style="color: #4CAF50; font-weight: 600;">Active</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function updateOnlineCount() {
+      try {
+        const res = await retryRequest(async () => {
+          return await fetch("/api/online_users", {
+            credentials: "include"
+          });
+        });
+        
+        const data = await res.json();
+        document.getElementById('onlineCount').textContent = data.online_count;
+      } catch (error) {
+        console.error("Error updating online count:", error);
+      }
+    }
+    
+    async function logout() {
+      if (!confirm('Are you sure you want to logout?')) {
+        return;
+      }
+      
+      try {
+        await retryRequest(async () => {
+          return await fetch("/api/logout", {
+            method: "POST",
+            credentials: "include"
+          });
+        });
+        
+        window.location.href = "/";
+      } catch (error) {
+        alert('Logout failed. Please try again.');
+      }
+    }
+    
+    async function init() {
+      try {
+        const res = await retryRequest(async () => {
+          return await fetch("/api/current_user", {
+            credentials: "include"
+          });
+        });
+        
+        if (res.status === 401 || !res.ok) {
+          window.location.href = "/";
+          return;
+        }
+        
+        const data = await res.json();
+        if (!data.user) {
+          window.location.href = "/";
+          return;
+        }
+        
+        loadDashboard();
+      } catch (error) {
+        window.location.href = "/";
+      }
+    }
+    
+    // Auto-refresh every 30 seconds
+    setInterval(() => {
+      if (currentUser) {
+        loadDashboard();
+        updateOnlineCount();
+      }
+    }, 30000);
+    
+    init();
+  </script>
+</body>
+</html>
